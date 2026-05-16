@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitation — Jan Mark — WEST Bar & Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--gold:#b8960c;--cream:#faf8f3;--dark:#1a1410;--burgundy:#6b1f2a;--border:rgba(184,150,12,0.3);}
+body{background:var(--cream);font-family:'Cormorant Garamond',serif;color:var(--dark);padding:1rem 0.5rem;}
+.card{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--border);position:relative;}
+.corner{position:absolute;width:50px;height:50px;opacity:0.4;pointer-events:none;z-index:1;}
+.corner-tl{top:0;left:0;border-top:2px solid var(--gold);border-left:2px solid var(--gold);}
+.corner-tr{top:0;right:0;border-top:2px solid var(--gold);border-right:2px solid var(--gold);}
+.corner-bl{bottom:0;left:0;border-bottom:2px solid var(--gold);border-left:2px solid var(--gold);}
+.corner-br{bottom:0;right:0;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);}
+.gold-line{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.hdr{padding:2rem 2.5rem 1.5rem;text-align:center;border-bottom:1px solid var(--border);}
+.vous{font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;}
+.ttl{font-size:clamp(28px,5vw,46px);font-weight:300;color:var(--dark);line-height:1.1;}
+.ttl em{font-style:italic;color:var(--burgundy);}
+.orn{color:var(--gold);font-size:16px;margin:.8rem 0;letter-spacing:8px;opacity:.7;}
+.flbl{font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;}
+.fname{font-size:clamp(24px,4vw,38px);font-weight:600;font-style:italic;color:var(--burgundy);}
+.dbar{display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;padding:1.2rem 1rem;border-bottom:1px solid var(--border);}
+.di{text-align:center;padding:0 .5rem;}
+.dlbl{font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;}
+.dval{font-size:12px;color:var(--dark);}
+.dval strong{display:block;font-size:15px;font-weight:600;}
+.dsep{background:var(--border);}
+.tabs{display:flex;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:1 1 0;min-width:0;padding:.75rem .4rem;text-align:center;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:#999;border:none;background:none;border-bottom:2px solid transparent;white-space:nowrap;transition:all .25s;overflow:hidden;text-overflow:ellipsis;}
+.tab.active{color:var(--burgundy);border-bottom:2px solid var(--gold);}
+@media(max-width:560px){.tab{font-size:7px;padding:.7rem .3rem;letter-spacing:1px;}}
+.tc{display:none;}
+.tc.active{display:block;}
+/* Page viewer */
+.page-nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.2rem;border-bottom:1px solid var(--border);background:var(--cream);position:sticky;top:0;z-index:10;}
+.pnav-btn{font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:.5rem 1rem;border:1px solid var(--border);background:#fff;color:var(--burgundy);cursor:pointer;transition:all .2s;}
+.pnav-btn:hover:not(:disabled){background:var(--dark);color:var(--gold);border-color:var(--dark);}
+.pnav-btn:disabled{opacity:.3;cursor:not-allowed;}
+.pnav-info{font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);}
+.page-dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;padding:0 .5rem;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--border);cursor:pointer;transition:background .2s;border:none;padding:0;}
+.dot.active{background:var(--gold);}
+.page-content{padding:1.5rem 2rem;min-height:300px;}
+/* Carte */
+.carte-header{text-align:center;margin-bottom:1.5rem;}
+.carte-sub{font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-top:.3rem;}
+.carte-intro{font-size:14px;line-height:1.8;color:#555;font-style:italic;text-align:center;margin-bottom:1.5rem;padding:1rem;border-left:3px solid var(--gold);background:var(--cream);}
+.csec{margin-bottom:1.8rem;}
+.csec-title{font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--border);padding-bottom:.4rem;margin-bottom:.8rem;}
+.csec-sub{font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--burgundy);margin:.8rem 0 .4rem;font-style:italic;}
+.ci{display:flex;justify-content:space-between;align-items:flex-start;padding:.45rem 0;border-bottom:1px dotted rgba(184,150,12,.12);gap:.5rem;}
+.ci:last-child{border:none;}
+.cn{font-size:13.5px;font-weight:400;color:var(--dark);}
+.cd{font-size:11px;color:#888;font-style:italic;margin-top:1px;}
+.cp{font-family:'Montserrat',sans-serif;font-size:11px;color:var(--burgundy);font-weight:500;white-space:nowrap;margin-left:.5rem;padding-top:2px;}
+.cover-page{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:280px;padding:3rem 2rem;}
+.cover-logo{font-size:clamp(34px,6vw,56px);font-weight:300;color:var(--dark);letter-spacing:4px;text-align:center;line-height:1.2;}
+.cover-logo em{font-style:italic;color:var(--burgundy);}
+.cover-tagline{font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-top:.8rem;}
+.cover-orn{font-size:18px;color:var(--gold);opacity:.5;margin:1rem 0;letter-spacing:10px;}
+.pg-note{font-size:11px;color:#999;font-style:italic;text-align:center;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);}
+/* RSVP */
+.rsvp-wrap{padding:1.5rem 2rem;}
+.rsvp-intro{font-size:15px;color:#666;font-style:italic;margin-bottom:1.5rem;line-height:1.7;text-align:center;}
+.ff{margin-bottom:1rem;}
+.fl{font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.4rem;}
+.fi{width:100%;padding:.6rem .8rem;border:1px solid var(--border);background:var(--cream);font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--dark);outline:none;transition:border .2s;}
+.fi:focus{border-color:var(--gold);}
+.rg{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.ro{display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:14px;}
+.ro input{accent-color:var(--burgundy);}
+.rbtn{width:100%;padding:.8rem;background:var(--dark);color:var(--gold);font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;border:none;cursor:pointer;margin-top:.8rem;transition:background .2s;}
+.rbtn:hover{background:var(--burgundy);}
+.cmd-section{margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1.2rem;}
+.cmd-title{font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;text-align:center;}
+.cmd-person{border:1px solid var(--border);padding:1rem;margin-bottom:.8rem;}
+.cp-head{font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--burgundy);margin-bottom:.8rem;}
+.cmd-cat{margin-bottom:.8rem;}
+.cmd-cat-lbl{font-family:'Montserrat',sans-serif;font-size:7.5px;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:.3rem;}
+.cmd-select{width:100%;padding:.5rem .7rem;border:1px solid var(--border);background:var(--cream);font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--dark);outline:none;}
+.cmd-select:focus{border-color:var(--gold);}
+.total-bar{margin-top:1.2rem;padding:1rem;background:var(--dark);color:var(--gold);text-align:center;}
+.total-lbl{font-family:'Montserrat',sans-serif;font-size:7px;letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-bottom:.3rem;}
+.total-amt{font-size:24px;font-weight:300;}
+.rsvp-ok{display:none;text-align:center;padding:2.5rem 1rem;}
+.rsvp-ok .gld{font-size:36px;color:var(--gold);margin-bottom:.8rem;}
+/* Infos */
+.infos-wrap{padding:1.5rem 2rem;}
+.ib{margin-bottom:1.2rem;padding:1rem;border-left:3px solid var(--gold);background:var(--cream);font-size:14px;line-height:1.8;}
+.ib strong{display:block;font-family:'Montserrat',sans-serif;font-size:7.5px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;}
+.ftr{background:var(--dark);color:var(--gold);text-align:center;padding:.8rem;font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:4px;text-transform:uppercase;}
+@media(max-width:480px){
+  .dbar{grid-template-columns:1fr;gap:.8rem;}
+  .dsep{display:none;}
+  .page-content,.rsvp-wrap,.infos-wrap{padding:1rem;}
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="corner corner-tl"></div><div class="corner corner-tr"></div>
+  <div class="gold-line"></div>
+
+  <div class="hdr">
+    <div class="vous">✦ Vous êtes cordialement invité(e) ✦</div>
+    <div class="ttl">Célébration<br><em>d'Anniversaire</em></div>
+    <div class="orn">— ✦ —</div>
+    <div class="flbl">en l'honneur de</div>
+    <div class="fname">Jan Mark</div>
+  </div>
+
+  <div class="dbar">
+    <div class="di"><div class="dlbl">Date</div><div class="dval"><strong>Samedi</strong>4 Juillet 2025</div></div>
+    <div class="dsep"></div>
+    <div class="di"><div class="dlbl">Lieu</div><div class="dval"><strong>WEST</strong>Bar &amp; Restaurant</div></div>
+    <div class="dsep"></div>
+    <div class="di"><div class="dlbl">Tenue</div><div class="dval"><strong>Élégante</strong>de rigueur</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('food')">Menu</button>
+    <button class="tab" onclick="showTab('bar')">Carte du Bar</button>
+    <button class="tab" onclick="showTab('vins')">Carte des Vins</button>
+    <button class="tab" onclick="showTab('rsvp')">RSVP</button>
+    <button class="tab" onclick="showTab('infos')">Infos</button>
+  </div>
+
+  <!-- FOOD -->
+  <div id="tab-food" class="tc active">
+    <div class="page-nav">
+      <button class="pnav-btn" onclick="changePage('food',-1)" id="food-prev">◀ Préc.</button>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <div class="pnav-info" id="food-info"></div>
+        <div class="page-dots" id="food-dots"></div>
+      </div>
+      <button class="pnav-btn" onclick="changePage('food',1)" id="food-next">Suiv. ▶</button>
+    </div>
+    <div class="page-content" id="food-content"></div>
+  </div>
+
+  <!-- BAR -->
+  <div id="tab-bar" class="tc">
+    <div class="page-nav">
+      <button class="pnav-btn" onclick="changePage('bar',-1)" id="bar-prev">◀ Préc.</button>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <div class="pnav-info" id="bar-info"></div>
+        <div class="page-dots" id="bar-dots"></div>
+      </div>
+      <button class="pnav-btn" onclick="changePage('bar',1)" id="bar-next">Suiv. ▶</button>
+    </div>
+    <div class="page-content" id="bar-content"></div>
+  </div>
+
+  <!-- VINS -->
+  <div id="tab-vins" class="tc">
+    <div class="page-nav">
+      <button class="pnav-btn" onclick="changePage('vins',-1)" id="vins-prev">◀ Préc.</button>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <div class="pnav-info" id="vins-info"></div>
+        <div class="page-dots" id="vins-dots"></div>
+      </div>
+      <button class="pnav-btn" onclick="changePage('vins',1)" id="vins-next">Suiv. ▶</button>
+    </div>
+    <div class="page-content" id="vins-content"></div>
+  </div>
+
+  <!-- RSVP -->
+  <div id="tab-rsvp" class="tc">
+    <div class="rsvp-wrap">
+      <p class="rsvp-intro">Merci de confirmer votre présence avant le <strong>10 Juin 2025</strong>.</p>
+      <div id="rsvp-form">
+        <div class="ff"><label class="fl">Votre nom complet</label><input type="text" class="fi" id="rn" placeholder="Prénom et nom"></div>
+        <div class="ff"><label class="fl">Adresse e-mail</label><input type="email" class="fi" id="re" placeholder="votre@email.com"></div>
+        <div class="ff">
+          <label class="fl">Présence</label>
+          <div class="rg">
+            <label class="ro"><input type="radio" name="pr" value="oui" onchange="toggleCmd(true)"> Avec grand plaisir</label>
+            <label class="ro"><input type="radio" name="pr" value="non" checked onchange="toggleCmd(false)"> Dans l'impossibilité</label>
+          </div>
+        </div>
+        <div class="ff" id="guests-field" style="display:none;">
+          <label class="fl">Nombre de convives (incluant vous-même)</label>
+          <input type="number" class="fi" id="rg-num" value="1" min="1" max="20" oninput="buildCmd()">
+        </div>
+        <div class="ff"><label class="fl">Allergies / Régime alimentaire</label><input type="text" class="fi" id="rd" placeholder="Végétarien, sans gluten…"></div>
+        <div class="cmd-section" id="cmd-section" style="display:none;">
+          <div class="cmd-title">✦ Pré-commande par convive ✦</div>
+          <div id="cmd-persons"></div>
+          <div class="total-bar">
+            <div class="total-lbl">Montant estimé total</div>
+            <div class="total-amt" id="total-display">0 F</div>
+          </div>
+        </div>
+        <button class="rbtn" onclick="submitRSVP()">Valider ma réponse</button>
+      </div>
+      <div class="rsvp-ok" id="rsvp-ok">
+        <div class="gld">✦</div>
+        <p id="ok-msg" style="font-size:20px;font-weight:300;color:var(--burgundy);margin-bottom:.5rem;"></p>
+        <p style="color:#888;font-style:italic;font-size:14px;">Votre réponse a bien été enregistrée.<br>À très bientôt au WEST !</p>
+        <p style="margin-top:1rem;font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:2px;color:var(--gold);" id="ok-total"></p>
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- INFOS -->
+  <div id="tab-infos" class="tc">
+    <div class="infos-wrap">
+      <div class="ib"><strong>Restaurant</strong>WEST Bar &amp; Restaurant — Abidjan, Côte d'Ivoire</div>
+      <div class="ib"><strong>Date &amp; Heure</strong>Samedi 4 Juillet 2025 — heure à confirmer par l'hôte</div>
+      <div class="ib"><strong>Tenue</strong>Tenue élégante de rigueur — Smart Elegant / Chic</div>
+      <div class="ib"><strong>RSVP</strong>Merci de confirmer avant le <strong>10 Juin 2025</strong> via l'onglet RSVP</div>
+      <div style="text-align:center;margin-top:1rem;font-style:italic;color:#999;font-size:12px;">Prix nets en XOF. Taxes et service inclus.<br>La carte des allergènes est disponible sur demande.</div>
+    </div>
+  </div>
+
+  <div class="gold-line"></div>
+  <div class="ftr">West Bar &amp; Restaurant — Abidjan ✦ Célébration Privée — Jan Mark</div>
+  <div class="corner corner-bl"></div><div class="corner corner-br"></div>
+</div>
+
+<script>
+function ci(n,d,p){return '<div class="ci"><div><div class="cn">'+n+'</div>'+(d?'<div class="cd">'+d+'</div>':'')+'</div>'+(p?'<div class="cp">'+p+'</div>':'')+'</div>';}
+function sec(t,items){return '<div class="csec">'+(t?'<div class="csec-title">'+t+'</div>':'')+''+items+'</div>';}
+function sub(t){return '<div class="csec-sub">'+t+'</div>';}
+function cover(title,tag){return '<div class="cover-page"><div class="cover-orn">— ✦ —</div><div class="cover-logo">'+title+'</div><div class="cover-tagline">'+tag+'</div><div class="cover-orn">— ✦ —</div></div>';}
+
+const PAGES={
+food:[
+  cover('WEST<br><em>Menu</em>','Bar &amp; Restaurant'),
+  '<div class="carte-header"><div class="carte-sub">Entrées à partager</div></div>'
+  +sec('Salades &amp; Fraîcheur',ci('Guacamole Tex West','Purée d\'avocats, tomates, oignons, jus de citron','8 000 F')+ci('Burrata West','Sauce aigre-douce et pesto','14 000 F')+ci('Salade Exotique &amp; Gambas Pannées','Mesclun, fruits de saison, huile de coco, sauce kamikaze','16 000 F')+ci('Salade Mykonos','Mesclun, mousse de fêta, olives noires, tomates, concombres, vinaigrette coco','12 000 F'))
+  +sec('Brochettes',ci('Brochettes de Bœuf — Anticuchos','Filet de bœuf à la braise, marinade péruvienne','14 000 F')+ci('Brochettes de Wagyu — Anticuchos','Wagyu à la braise, marinade péruvienne','26 000 F')+ci('Spicy Satay Chicken','Poulet mariné, curry thaïlandais, cacahuètes et lait coco','12 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Entrées à partager — suite</div></div>'
+  +sec('Ceviches &amp; Poissons',ci('Ceviche Nikkei','Poisson blanc, citron, coriandre, oignons rouges, bananes plantains râpées','12 000 F')+ci('Ceviche de Thon Rouge Chifero','Thon rouge, avocat, sauce soja, yuzu, nori croquant','16 000 F')+ci('Roulade de Saumon Fumé','Saumon fumé, quinoa crispy du Pérou, concombre mariné','14 000 F')+ci('Rossini de Saumon','Pavés de saumon grillé, foie gras poêlé, sauce anguille, oignons frits','18 000 F')+ci('Tiradito de Saumon','Fines tranches de saumon, sauce ancestrale du Pérou','22 000 F'))
+  +sec('Brioches &amp; Roulés',ci('Brioche &amp; Tartare de Saumon','Pain brioché, saumon, oignons verts et ciboulette','10 000 F')+ci('Brioche de la Reine Élisabeth','Poulet effiloché, guacamole, sauce kamikaze, mayo japonaise, roquette','12 000 F')+ci('Lobster Roll','Langouste vapeur, citron, guacamole, mayo japonaise, ciboulette','22 000 F')+ci('Croque-monsieur Brioché à la Truffe','Jambon de dinde fumé, fromage, mayo japonaise, roquette, carpaccio de truffe','16 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Entrées — Mer &amp; Sushis</div></div>'
+  +sec('Mer &amp; Plancha',ci('Gambas Piri-piri','Gambas sautées à la façon portugaise','15 000 F')+ci('Saint-Jacques Flambées à la Sauce Nikkei','Coquilles Saint-Jacques braisées à la plancha','20 000 F')+ci('Ravioli de Langouste à la Sauce Bisque Nippon','Chair de langouste braisée, sauce bisque','18 000 F')+ci('Gyoza de Bœuf Façon Thaï','Ravioli asiatique farci de viande hachée','12 000 F'))
+  +sec('Sélection de Sushis Nikkei',ci('Sushi Pizza — 6 pièces','Saumon, crabe, crevettes, tobiko et nori','12 000 F')+ci('Dragon Eye — 8 pièces','Sushis frits, tempura, panko, saumon, poireaux et tobiko','15 000 F')+ci('Chicken West Foie Gras — 8 pièces','Pollo a la brasa, poireaux, sauce césar nippone, foie gras poêlé','16 000 F')+ci('Philadelphia Shake-Yake — 8 pièces','Saumon cuit, avocat, cream cheese, tobiko, saumon flambé','14 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Sushis Nikkei — suite</div></div>'
+  +sec('Makis &amp; Rolls',ci('California Salmon Fresh — 8 pièces','Saumon fumé, cream cheese, sauce kamikaze','14 000 F')+ci('Saumon Spicy West — 8 pièces','Tartare de saumon, avocat, concombre, ciboulette, massago arare','14 000 F')+ci('Tuna Vulcano Sushi — 8 pièces','Avocat, asperge et tartare de thon','12 000 F')+ci('Temaki Sushi West — 2 pièces','Cream cheese, crevettes pannées, avocat et tobiko','14 000 F')+ci('Futomaki Crabe — 8 pièces','Crabe, avocat, concombre, mangue, tobiko','14 000 F'))
+  +sec('Nigiris &amp; Sashimis',ci('Nigiri Saumon San — 2 pièces','Fines tranches de saumon frais sur boule de riz','8 000 F')+ci('Nigiri Poisson Blanc — 2 pièces','Fine tranche de poisson blanc sur boule de riz','8 000 F')+ci('Nigiri Wagyu — 2 pièces','Fine tranche de Wagyu sur boule de riz','8 000 F')+ci('Nigiri Crevettes — 2 pièces','Fine tranche de crevettes fraîches sur boule de riz','8 000 F')+ci('Nigiri Anguille Grillée — 2 pièces','Fine tranche d\'anguille fumée sur boule de riz','8 000 F')+ci('Sashimi de Saumon — 4 pièces','Fines tranches de saumon frais, sauce soja maison','8 000 F')+ci('Assortiment Nigiri West — 10 pièces','Selon disponibilité et proposition du Chef','27 500 F')+ci('Assortiment de Sushis — 26 pièces','Nigiri Saumon (4p), California Saumon fumé (4p), California Ebi Fry (4p)…','27 500 F')),
+  '<div class="carte-header"><div class="carte-sub">Plats principaux — Viandes &amp; Volailles</div></div>'
+  +sec('Viandes',ci('Le Tigre qui Rit','Filet mignon, poivrons, jalapeños, ananas, gingembre, mayo sésame noir — Riz coriandre','26 000 F')+ci('Le Filet de Bœuf du Chef','Sauce chimichurri, poivre vert ou jus de viande — Purée','30 000 F')+ci('Filet de Wagyu Rossini à la Truffe (200g)','Sauce chimichurri, poivre vert ou jus de viande — Purée','45 000 F')+ci('L\'Entrecôte Café West','Entrecôte Café Paris revisitée façon péruvienne — Frites maison','35 000 F')+ci('Biffe Argentine (400g)','Faux filet affiné, sel de l\'Himalaya, sauce de shimejis','30 000 F')+ci('Carré d\'Agneau Grillé','En croûte d\'herbes, sauce 2 façons','30 000 F'))
+  +sec('Volailles',ci('Pollo a la Brasa','Escalope de poulet à la braise, jus de volaille — Pommes de terre nouvelles','18 000 F')+ci('Confit de Canard Péruvien Laqué','Basse température, sauce orange de Pékin ou jus de viande','26 500 F')),
+  '<div class="carte-header"><div class="carte-sub">Plats principaux — Poissons, Woks &amp; Pâtes</div></div>'
+  +sec('Poissons &amp; Fruits de Mer',ci('Poulpe Batayaki','Poulpe braisé, sauce nippone — Purée de patates douces','20 000 F')+ci('Langouste Grillée','Façon péruvienne, sauce bisque — Tagliatelle à l\'ail','30 500 F')+ci('Gratin de King Crabe','Patte de crabe grillée, beurre fondu, salade algues nori, concombres Ponzu','28 000 F')+ci('Mérou Inca','Mérou grillé, sauce crémeuse acidulée — Purée à la truffe','22 000 F')+ci('Black Cod Sauce Miso','Black Cod à la braise, sauce miso caramélisée, quinoa sauté','25 000 F')+ci('Saumon Grillé à l\'Ananas','Façon nipponne, sauce teriyaki — Riz sauté coriandre','22 000 F'))
+  +sec('Woks &amp; Pâtes',ci('Wok Thaï &amp; Fruits de Mer','Fruits de mer sautés, sauce Sambal, légumes de saison','20 000 F')+ci('Wok de Bœuf de Szechuan','Filet émincé, sauce szechuan, champignons jimeji, poireaux, cacahuètes','20 000 F')+ci('Linguine à la Truffe','Pâtes sautées, tranches de truffes fraîches, huile de truffe','25 000 F')+ci('Quinotto','Quinoa sauté, crème fraîche, parmesan, beurre et légumes','18 000 F'))
+  +sec('Accompagnements — 4 000 F',ci('Purée de pommes de terre','Supplément truffe +2 000 F','')+ci('Frites / Riz coriandre / Légumes sautés / Salade du chef','Supplément truffe et parmesan +2 500 F','')),
+  '<div class="carte-header"><div class="carte-sub">Desserts</div></div>'
+  +sec('Nos Créations',ci('Pavlova à la Mangue','Génoise, crème vanille, mangue en sirop, caviar de figue et zeste de citron','8 000 F')+ci('Fondant au Chocolat Jojo','Crème caramel, glace à la vanille et mousse au chocolat','9 000 F')+ci('Carpaccio de Fruits West','Mangue et ananas caramélisées, sirop coco-mangue, crème vanille, caviar citron, fraises','6 500 F')+ci('Cheesecake Pistache','Recette secrète au chocolat blanc mélangé à la crème de pistache','10 000 F')+ci('Cookies Fondants Soupir de l\'Amérique Latine','Biscuit moelleux chocolat, caramel sucré, glace coco ou vanille','8 000 F')+ci('Tarte Tatin','Tarte aux pommes caramélisées','8 000 F'))
+  +'<p class="pg-note">Prix nets en XOF. Taxes et service inclus.<br>La carte des allergènes est disponible sur demande.</p>'
+],
+
+bar:[
+  cover('CARTE DU<br><em>BAR</em>','West Bar &amp; Restaurant'),
+  '<div class="carte-header"><div class="carte-sub">Bar</div></div><div class="carte-intro">Nos cocktails culinaires se composent d\'ingrédients frais et de spiritueux de haute qualité — jus pressés à la main et clarifiés, infusions maison. Chaque cocktail comprend une touche spéciale où nos barmans mélangent les arts culinaires avec la mixologie pour vous apporter une expérience unique et inoubliable !</div>',
+  '<div class="carte-header"><div class="carte-sub">Cocktails Signatures</div></div>'
+  +sec('',ci('Pear-fection','Liqueur de poire, Tequila blanco, Sirop simple, Citron clarifié, Ginger beer','15 000 F')+ci('Rosé Millésimé','London dry gin, Liqueur Chambord, Peychaud bitter, Citron clarifié, Champagne brut','16 000 F')+ci('Matsuri Club','Rhum blanc, Triple sec, Liqueur d\'abricot, Liqueur Chambord','14 000 F')+ci('Velours d\'Ambre','Solution saline, Liqueur anisée, Sirop d\'agave, Citron clarifié, Rhum plantation blanc, Soda water, Blanc d\'œuf','15 000 F')+ci('Tequila Spark','Tequila blanco, Sirop d\'agave, Citron clarifié, Jus de gingembre, Triple sec, Sirop d\'orgeat, Jus de passion, Ginger beer','15 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Cocktails Classiques Modernisés</div></div>'
+  +sec('',ci('Sicilian Sour','Cognac VS, Liqueur d\'abricot, Amaretto, Angostura bitters, Citron clarifié, Blanc d\'œuf','10 000 F')+ci('Old Cuban','Rhum blanc, Bitter Angostura, Jus de gingembre, Menthe fraîche, Champagne brut','12 000 F')+ci('Pisco Verveine','Pisco infusé verveine et combava, Citron clarifié, Sirop simple, Blanc d\'œuf, Bitter Angostura','12 000 F')+ci('Mai Tai','Rhum plantation blanc, Rhum plantation dark, Liqueur d\'abricot, Triple sec, Sirop d\'orgeat, Citron clarifié, Solution saline','12 000 F')+ci('Martinez','Liqueur maraschino, Vermouth rouge, Gin london dry, Bitters boker','12 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Les Cocktails — Tarifs &amp; Mocktails</div></div>'
+  +sec('Les Cocktails — Tarifs',ci('Cocktails classiques','','10 000 F')+ci('Cocktails réimaginés','','15 000 F')+ci('Cocktails au champagne','','15 000 F'))
+  +sec('Sans Alcool / Mocktails',ci('Éclat de l\'Ouest','Jus de concombre infusé vanille et passion, Citron clarifié, Vin pétillant non alcoolisé','8 000 F')+ci('L\'Orangeade','Huile essentielle d\'orange, Cordial d\'orange, Citron clarifié, Sirop d\'agave, Soda water','9 000 F')+ci('Elixir du West','Jus de carotte, Jus de pomme verte, Jus de gingembre, Citron clarifié','8 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Bières &amp; Champagnes</div></div>'
+  +sec('Les Bières — 33cl',sub('En bouteille')+ci('Beaufort - 5°','Côte d\'Ivoire','5 000 F')+ci('Castel - 5.2°','Côte d\'Ivoire','5 000 F')+ci('Budweiser - 5°','Belgique','5 000 F')+ci('Desperados - 5.9°','France / Alsace','5 000 F')+ci('Heineken - 8°','Allemagne','5 000 F')+ci('Corona - 4.5°','Mexique','5 000 F')+sub('Pression / Draft')+ci('Beaufort - 5°','Côte d\'Ivoire','5 000 F'))
+  +sec('Les Champagnes — 12cl',ci('Brut - Billecart Salmon','','15 000 F')+ci('Brut - Goussard Delagneau','','12 000 F')+ci('Laurent Perrier Demi Sec','','12 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Vins au verre — 12cl</div></div>'
+  +sec('',sub('Blanc / White')+ci('Marius 2020 — Domaine de la Dourbie','','8 000 F')+ci('Chablis 2021 — Billaud Simon','','8 500 F')+ci('Lola Sweet — Château Des Landes 2024','','7 000 F')+ci('Sancerre les belles vignes — Domaine Fournier 2023','','9 000 F')+sub('Rouge / Red')+ci('Saint Emilion Grand Cru — Château Martinet 2017','','7 000 F')+ci('Morgon — Domaine de la Javernière 2022','','8 000 F')+ci('Mercurey — Cave de Buxy 2020','','12 000 F')+sub('Rosé / Rosé wine')+ci('Whispering Angel — Côtes de Provence 2023','','8 000 F')+ci('Côtes de Provence "Elegance" Mas de pampelone 2024','','7 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Les Apéritifs</div></div>'
+  +sec('Amer / Bitter — 4cl',ci('Aperol 1919 - 12,5°','Italie','5 000 F')+ci('Campari - 25°','Italie','5 000 F')+ci('Cynar - 16,5°','Italie','5 000 F')+ci('Suze - 20°','France','5 000 F'))
+  +sec('Anisé / Anise — 4cl',ci('Ricard - 45°','France','5 000 F')+ci('Pernod Pastis - 45°','France','5 000 F'))
+  +sec('Porto / Port Wine — 8cl',ci('Sandeman 10 ans - 20°','Portugal','7 000 F')+ci('Sandeman 30 ans - 20°','Portugal','26 000 F')+ci('Sandeman 40 ans - 20°','Portugal','45 000 F'))
+  +sec('Vermouth — 8cl',ci('Martini Rouge - 18°','Italie','5 000 F')+ci('Martini Blanc - 20°','Italie','5 000 F')+ci('Martini Extra-Dry - 20°','Italie','5 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Les Spiritueux — Gin &amp; Cachaça</div></div>'
+  +sec('Plantes — 8cl',ci('Pimm\'s N°1 - 25°','Ecosse / Highlands','5 000 F')+ci('Jägermeister - 35°','Allemagne / Basse-Saxe','5 000 F'))
+  +sec('Cachaça — 4cl',ci('Aguacana - 37.5°','Brésil','5 000 F'))
+  +sec('Gin — 4cl',sub('Distilled Gin')+ci('Tanqueray - 43,1°','Ecosse','6 000 F')+ci('Procera - 51°','Kenya','13 000 F')+sub('London Dry')+ci('Beefeater - 40°','Angleterre','7 000 F')+ci('Bombay Sapphire - 40°','Angleterre','7 000 F')+ci('Hendrick\'s - 41,4°','Ecosse','9 500 F')+ci('Citadelle - 44°','France','7 000 F')+ci('Generous Gin Original - 44°','France','7 000 F')+sub('Sloe Gin')+ci('Monkey 47 - 29°','Allemagne','9 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Les Spiritueux — Rhum</div></div>'
+  +sec('Rhum / Rum — 4cl',sub('Tradition')+ci('Diplomatico Reserva Exclus - 40°','','12 000 F')+ci('Havana Club 15 ans - 40°','Cuba','11 000 F')+ci('Zacapa Solera 23 - 40°','Guatemala','18 000 F')+ci('Plantation Dark - 41,2°','Caraïbes','6 000 F')+ci('3 Stars Plantation - 40,1°','Caraïbes','6 000 F')+ci('Diplomatico Ambassador - 40°','Venezuela','45 000 F')+ci('Canerock - 40°','Jamaïque','6 000 F')+sub('Tradition Française')+ci('Saint James Royal Blanc - 50°','Martinique','7 000 F')+ci('Saint James Brun - 45°','France','7 000 F')+ci('Depaz Blanc - 40°','Martinique','7 000 F')+ci('Depaz VSOP Dark - 45°','Martinique','15 000 F')+ci('Neisson par Neisson - 52.5°','Martinique','7 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Les Spiritueux — Tequila &amp; Mescal</div></div>'
+  +sec('Tequila — 4cl',sub('Blanco - Silver')+ci('Agavita - 38°','Jalisco / Mexique','5 000 F')+ci('Clase Azul Plata - 40°','Los Altos / Mexique','15 000 F')+ci('Don Julio Blanco - 38°','Mexique Volcan','10 000 F')+ci('Volcano Blanco - 40°','Jalisco / Mexique','8 000 F')+sub('Reposado')+ci('Clase azul - 40°','Los Altos / Mexique','20 000 F')+ci('Volcan Cristalino - 40°','Jalisco / Mexique','9 000 F'))
+  +sec('Mescal — 4cl',ci('Elemental - 40°','Oaxaca','7 000 F')+ci('Clase Azul Durango "Noir" - 42°','Mexique','')+ci('Clase Azul Guerrero "Verte" - 42°','Mexique','')+ci('Clase Azul San Luis Potosi "Rouge"','Mexique','')),
+  '<div class="carte-header"><div class="carte-sub">Les Spiritueux — Vodka &amp; Whisky</div></div>'
+  +sec('Vodka — 4cl',ci('Absolut - 40°','Suède / Skane','6 500 F')+ci('Belvedere - 40°','Pologne','8 000 F')+ci('Grey Goose - 40°','France','9 500 F')+ci('Ciroc - 40°','France','11 000 F'))
+  +sec('Whisky Américain — 4cl',sub('Rye')+ci('Bulleit Bourbon - 45°','Kentucky','5 500 F')+ci('Bulleit 95 Rye - 45°','Kentucky','5 500 F')+ci('Jack Daniel\'s Single Barrel Rye - 45°','','7 000 F')+sub('Tennessee')+ci('Jack Daniel\'s N°7 - 40°','','6 000 F'))
+  +sec('Whisky Irlandais — 4cl',ci('Bushmills - 40°','Antrim County','5 800 F')+ci('Jameson Triple Distilled - 40°','','7 000 F'))
+  +sec('Whisky Japonais — 4cl',ci('Nikka From The Barrel - 51,4°','','12 500 F')+ci('Togouchi Peated Cask - 40°','','13 500 F')+ci('Nikka Days - 40°','','13 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Whisky Écossais</div></div>'
+  +sec('Blend',ci('The Famous Grouse - 40°','','6 000 F')+ci('Johnnie Walker Double B-Label - 40°','','10 000 F')+ci('Johnnie Walker 12 ans B-Label - 40°','','8 500 F')+ci('Chivas Regal 12 ans - 40°','','9 500 F')+ci('Monkey Shoulder - 40°','','7 000 F')+ci('Chivas Regal 18 ans Gold - 40°','','14 000 F')+ci('Johnnie Walker Blue Label - 40°','','15 000 F')+ci('Johnnie Walker 18 ans - 40°','','17 500 F')+ci('Johnnie Walker Gold Label Reserve - 40°','','18 000 F'))
+  +sec('Single Malt',ci('Talisker Storm - 45,8° (Isle Of Skye)','','8 500 F')+ci('Talisker 10 ans - 40.8°','','10 000 F')+ci('Glenfiddich 18 ans Small Batch - 40°','','14 000 F')+ci('The Macallan 12 ans Double cask - 43°','','17 000 F')+ci('Caol ila - 43°','','13 500 F')+ci('Oban 14 ans - 43°','','15 000 F')+ci('Redbreast 12 ans','','8 000 F')+ci('Glenfarclas 10 ans - 40°','','8 500 F')+ci('Bunnahabhain Stiuireadair - 46,3°','','8 500 F')+ci('Glenmorangie Original - 40°','','7 500 F')+ci('Glenmorangie Quinta 14 ans - 40°','','11 000 F')+ci('Glenmorangie 18 ans "The Infinita" - 43°','','15 000 F')+ci('Glenmorangie 16 ans "The Nectar" - 40°','','15 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Les Digestifs</div></div>'
+  +sec('Armagnac — 4cl',ci('Saint-Vivant VSOP - 40°','France','7 000 F'))
+  +sec('Calvados — 4cl',ci('Père Magloire Fine VS - 40°','France','6 000 F')+ci('Père Magloire XO - 40°','France','17 000 F')+ci('Lecompte 12 ans - 40°','France','7 500 F'))
+  +sec('Chartreuse — 4cl',ci('Chartreuse Jaune - Cuvée M.O.F - 45°','','20 000 F')+ci('Chartreuse Verte - LIQUEUR D\'ELIXIR - 56°','','18 000 F'))
+  +sec('Cognac — 4cl',ci('Hennessy VSOP - 40°','France / Poitou-Charentes','14 000 F')+ci('Hennessy VS - 40°','France / Poitou-Charentes','8 000 F')+ci('Delamain XO Vesper - 40°','France / Poitou-Charentes','20 000 F')+ci('Hennessy XO - 40°','France / Poitou-Charentes','45 000 F')+ci('Cognac 10 Générations Ferrand - 46°','France','10 000 F')+ci('Cognac Pierre Ferrand 1840 - 45°','France','10 000 F')+ci('Cognac VSOP Remy Martin - 40°','France','7 500 F')),
+  '<div class="carte-header"><div class="carte-sub">Eaux-de-vie &amp; Liqueurs</div></div>'
+  +sec('Eau-de-vie — 4cl',ci('Cacao BEST - 40°','Côte d\'Ivoire','3 000 F')+ci('Mangue BEST - 40°','Côte d\'Ivoire','3 000 F')+ci('Vieille Prune Grande Réserve - Arthur Metz - 40°','France','4 000 F')+ci('Mirabelle Réserve - Arthur Metz - 43°','France','4 000 F')+ci('Poire Williams - J.Cartron - 49°','France','4 000 F'))
+  +sec('Liqueur — 4cl',ci('Limoncello Rossi D\'Asiago - 32°','Italie','5 000 F')+ci('Kahlúa - 20°','Mexique / Veracruz','5 000 F')+ci('Cointreau 1849 - 40°','France / Angers','5 000 F')+ci('Get 27 - 21°','France / Beaucaire','5 000 F')+ci('Cassis Marie Brizard - 15°','France / Bordeaux','5 000 F')+ci('Litchi Marie Brizard - 20°','France / Bordeaux','5 000 F')+ci('Chambord Liqueur Royale - 16,5°','France','5 000 F')+ci('Passoa - Liqueur passion - 17°','France','5 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Crèmes &amp; Boissons Chaudes</div></div>'
+  +sec('Crème — 6cl',ci('Bailey\'s The Original Irish Cream - 17°','Ireland / Dublin','5 000 F')+ci('Crème de Cassis de Dijon - Bardinet - 16°','France','5 000 F'))
+  +sec('Le Café — Café Continent 100% Robusta',ci('Espresso, Ristretto, Décaféiné','','2 500 F')+ci('Café Allongé, Espresso Macchiato','','2 500 F')+ci('Double Espresso, Café Crème, Cappuccino, Café Latte','','3 000 F'))
+  +sec('Le Chocolat / Hot Chocolate',ci('Chocolat 100% Cacao — Origine Côte d\'Ivoire','','3 000 F')),
+  '<div class="carte-header"><div class="carte-sub">La Sélection des Thés — Dammann Fréres</div></div>'
+  +sec('Thé Noir — 3 000 F',ci('Breakfast','Le corsé de l\'Assam allié au boisé du Ceylan et au fruité du Darjeeling','')+ci('Darjeeling','Saveur délicate d\'amande et de pêche mûre','')+ci('Earl Grey Yin Zhen','Bergamote (Calabre), thé noir aux bourgeons duveteux','')+ci('Jardin Bleu','Liqueur veloutée aux saveurs de rhubarbe, fraise et fraise des bois','')+ci('Pomme d\'Amour','Arômes de pomme caramélisée, pointe de marasquin',''))
+  +sec('Thé Vert — 3 000 F',ci('Yunnan Vert','Grand Cru — notes vertes et fruitées, longues en bouche','')+ci('Bali','Notes fraîches, fleuries et fruitées','')+ci('Miss Dammann','Thé vert et gingembre, arômes fruités du citron et de la passion','')),
+  '<div class="carte-header"><div class="carte-sub">Infusions &amp; Boissons Sans Alcool</div></div>'
+  +sec('Infusion / Herbal Tea — 3 000 F',ci('Rooiboos Citrus','Rooibos d\'Afrique du Sud, saveur acidulée d\'un bouquet d\'agrumes','')+ci('Tisane du Berger','Tilleul, verveine, citronnelle, menthe et fleur d\'oranger',''))
+  +sec('Sodas',ci('Fanta, Sprite — 33cl','','5 000 F')+ci('Coca-Cola — 33cl','','5 000 F')+ci('Coca-Zéro — 33cl','','5 000 F')+ci('Schweppes Indian Tonic — 25cl','','5 000 F')+ci('San Bitter — 10cl','','5 000 F')+ci('Ginger Beer — 20cl — Fever tree','','5 000 F')+ci('Redbull','','6 000 F'))
+  +sec('Jus de Fruits Frais — 25cl — 3 000 F',ci('Ananas, Gingembre, Citron Vert, Passion','','')+ci('Orange Maroc, Citron Jaune','','')),
+  '<div class="carte-header"><div class="carte-sub">Eaux Minérales</div></div>'
+  +sec('Eaux Minérales',ci('Kirène pétillant — 75cl','Côte d\'Ivoire','5 000 F')+ci('Kirène — 75cl','Côte d\'Ivoire','5 000 F')+ci('Perrier — 33cl','France','5 000 F')+ci('Céleste — 33cl','Côte d\'Ivoire','5 000 F')+ci('Céleste — 75cl','Côte d\'Ivoire','2 500 F')+ci('Eau Minérale Voss — 80cl','Norvège','6 000 F')+ci('Eau Minérale Voss Pétillant — 80cl','Norvège','6 500 F'))
+  +'<p class="pg-note">Prix nets en XOF. Taxes et service inclus.<br>L\'abus d\'alcool est dangereux, veuillez consommer avec modération.</p>'
+],
+
+vins:[
+  cover('CARTE DES<br><em>VINS</em>','West Bar &amp; Restaurant'),
+  '<div class="carte-header"><div class="carte-sub">Au Verre — 12cl</div></div>'
+  +sec('Champagnes',ci('Billecart-Salmon Brut','','15 000 F')+ci('Goussard Delagneau','','12 000 F'))
+  +sec('Vins Blancs',ci('Sancerre Les Belles Vignes 2023','Domaine Fournier Père et Fils','9 000 F')+ci('Marius 2020','Domaine de la Dourbie','8 000 F')+ci('Chablis 2021','Billaud-Simon','8 500 F'))
+  +sec('Vins Rouges',ci('Bourgogne Pinot Noir 2021','Domaine Joseph Faiveley','12 000 F')+ci('Saint Emilion Grand Cru 2017','Château Martinet','7 000 F')+ci('Saumur Champigny «La Paterne» 2021','Antoine Sanzay','8 000 F'))
+  +sec('Vin Rosé',ci('Whispering Angel 2023','Côtes de Provence','7 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Champagnes 75cl — Billecart-Salmon</div></div>'
+  +sec('BILLECART-SALMON',ci('Billecart-Salmon Brut Réserve — Nebuchadnezzar (15L)','','1 900 000 F')+ci('Billecart-Salmon Blanc de Blancs','','105 000 F')+ci('Billecart-Salmon Demi-Sec','','90 000 F')+ci('Billecart-Salmon Cuvée Elisabeth Rosé 2008','','240 000 F')+ci('Billecart-Salmon Brut Réserve — Jéroboam (3L)','','500 000 F')+ci('Billecart-Salmon Brut','','90 000 F')+ci('Billecart-Salmon Brut — Mathusalem (6L)','','900 000 F')+ci('Billecart-Salmon Louis Salmon Blanc de Blancs 2008','','200 000 F')+ci('Billecart-Salmon Nicolas François 2007','','260 000 F')+ci('Billecart-Salmon Rosé','','100 000 F')+ci('Billecart-Salmon Sous Bois','','110 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Champagnes 75cl — Autres Maisons</div></div>'
+  +sec('',ci('Clos Saint-Hilaire — Cuvée Brut 2006','','800 000 F')+ci('Roger Desivry Brut','','70 000 F')+ci('Roger Desivry Demi Sec','','70 000 F')+ci('Deutz Amour Blanc','','250 000 F')+ci('Deutz Brut Rosé','','110 000 F')+ci('Deutz Brut','','85 000 F')+ci('Ruinart Blanc de Blancs','','195 000 F')+ci('Ruinart Brut','','115 000 F')+ci('Ruinart Brut Rosé','','175 000 F')+ci('Dom Pérignon Brut','','320 000 F')+ci('Dom Pérignon Rosé','','480 000 F')+ci('Dom Pérignon Plénitude P2 Vintage Brut 2006','','550 000 F')+ci('Cristal Roederer 2007','','380 000 F')+ci('Moët &amp; Chandon Nectar Impérial','','110 000 F')+ci('Moët &amp; Chandon Brut','','90 000 F')+ci('Moët &amp; Chandon Rosé','','95 000 F')+ci('Laurent-Perrier Brut','','110 000 F')+ci('Laurent-Perrier Cuvée Rosé','','130 000 F')+ci('Veuve Clicquot Grande Dame 2006','','280 000 F')+ci('Veuve Clicquot Brut','','130 000 F')+ci('Veuve Clicquot Rosé','','150 000 F')+ci('Goussard Delagneau','','65 000 F')+ci('Pierre Grandet Brut','','65 000 F')+ci('Krug Grande Cuvée Brut','','280 000 F')+ci('Armand de Brignac Brut Gold','','400 000 F')+ci('Armand de Brignac Demi Sec','','380 000 F')+ci('Pommery Blanc de Blancs Apanage','','90 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Vins Blancs 75cl — Alsace, Bordeaux &amp; Loire</div></div>'
+  +sec('Alsace',ci('G Lorentz-Gewurztraminer Grand Cru Altenberg 2015','','52 000 F')+ci('G Lorentz-Riesling Reserve 2022','','30 000 F'))
+  +sec('Bordeaux',ci('Château Haut-Reys 2023 — Graves','','30 000 F'))
+  +sec('Vallée de la Loire',ci('La Justice 2022','Domaine de Bellevue Jerôme Bretaudeau','90 000 F')+ci('Attitude Sauvignon 2022','Pascal Jolivet','30 000 F')+ci('Théia 2023','Domaine Bretaudeau','45 000 F')+ci('Gaïa 2021','Domaine de Bellevue Jerôme Bretaudeau','80 000 F')+ci('Sancerre Les Belles Vignes 2023','Domaine Fournier Père et Fils','45 000 F')+ci('Muscadet Granite «Clos des Perrières» 2020','Domaine de Bellevue','55 000 F')+ci('Muscadet Gabbro «Clos des Bouquinardières» 2021','Domaine de Bellevue','55 000 F')+ci('Blanc Fumé 2022','Pascal Jolivet','45 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Vins Blancs 75cl — Bourgogne &amp; Rhône</div></div>'
+  +sec('Bourgogne',ci('Bâtard-Montrachet «Clos Poirier» 2019','Domaine Louis Latour','780 000 F')+ci('Chardonnay «Les Ursulines» 2022','Jean-Claude Boisset','30 000 F')+ci('Bourgogne Aligoté 2021','Domaine Louis Latour','30 000 F')+ci('Chablis 2021','Billaud-Simon','50 000 F')+ci('Chassagne Montrachet 2020','Domaine Louis Latour','110 000 F')+ci('Puligny Montrachet «Sous le Puits» 2020','Domaine Louis Latour','170 000 F')+ci('Pouilly Fuissé 2022','Domaine Louis Latour','55 000 F')+ci('Rully 2020','Domaine Louis Latour','60 000 F')+ci('Mercurey 2015','Maison Fatien','65 000 F')+ci('Mersault «Les Clous» 2021','Domaine Pascal Prunier Bonheur','85 000 F')+ci('Chablis 1er Cru 2022','Domaine Hamelin','55 000 F')+ci('Bourgogne Hautes-Côtes de Beaune 2021','Domaine Henri Delagrange et Fils','50 000 F'))
+  +sec('Vallée du Rhône',ci('Condrieu 2018','Brotte','78 000 F')+ci('Côtes du Rhône 2021','Gabriel Meffre','30 000 F')+ci('Châteauneuf-du-pape «La Nerthe» 2021','Château La Nerthe','75 000 F')+ci('Muscat Beaumes-de-Venise «Laurus» 50cl 2020','Gabriel Meffre','30 000 F')+ci('Crozes Hermitage 2022','Delas Frères','45 000 F')+ci('Viognier «Le Delas» 2018','Delas Frères','65 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Vins Blancs, Moelleux &amp; Rosés 75cl</div></div>'
+  +sec('Sud de la France',ci('Château Malherbe AOP Côtes de Provence 2020','','65 000 F'))
+  +sec('Languedoc',ci('Domaine de Cigalus 2019','Gérard Bertrand','55 000 F')+ci('Marius 2020','Domaine de la Dourbie','35 000 F'))
+  +sec('Vins Blancs Moelleux',ci('Château Rieussec 2010','','130 000 F')+ci('Or Extrême Monbazillac 2022','','30 000 F'))
+  +sec('Vins du Monde',ci('Escudo Chardonnay 2022','Chili','35 000 F'))
+  +sec('Vins Rosés 75cl',ci('Bleu de Mer 2022','','30 000 F')+ci('Château d\'Esclans Côtes de Provence 2022','','65 000 F')+ci('Art de Vivre 2022','Languedoc','30 000 F')+ci('Côtes des Roses 2022','Languedoc','30 000 F')+ci('Whispering Angel Côtes de Provence 2023','','35 000 F'))
+  +sec('Vins Pétillants 75cl — Sans Alcool',ci('French Bloom Blanc','','35 000 F')+ci('French Bloom Rosé','','40 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Vins Rouges 75cl — Bourgogne</div></div>'
+  +sec('Bourgogne',ci('Romanée-Saint-Vivant Grand Cru 2017','Domaine Louis Latour','650 000 F')+ci('Bourgogne Pinot Noir 2021','Domaine Joseph Faiveley','45 000 F')+ci('Chambolle-Musigny 2013','Domaine Faiveley','110 000 F')+ci('Hautes-Côtes de Beaune 2020','','35 000 F')+ci('Vosne-Romanée 2022','Domaine Louis Latour','150 000 F')+ci('Marsannay «Le Finage» 2020','Domaine Bouvier','55 000 F')+ci('Echezeaux «En Orveaux» Grand Cru 2017','Domaine Faiveley','520 000 F')+ci('Santenay 2020','Domaine Louis Latour','60 000 F')+ci('Hautes-Côtes de Nuits 2021','Edouard Delaunay','60 000 F')+ci('Nuits-Saint-Georges 2021','Domaine Henri Gouges','65 000 F')+ci('Savigny-les-Beaune 2018','Domaine Louis Latour','65 000 F')+ci('Gevrey-Chambertin 2019','Domaine Faiveley','80 000 F')+ci('Aloxe-Corton 2020','Domaine Louis Latour','90 000 F'))
+  +sec('Beaujolais',ci('Brouilly 2022','Château de Pierreux','30 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Vins Rouges 75cl — Bordeaux</div></div>'
+  +sec('Bordeaux &amp; Médoc',ci('Château Haut-Reys 2020 — Graves','','30 000 F')+ci('Château Pontet Barail 2019 — Médoc Cru Bourgeois','','35 000 F')+ci('Château Chasse-Spleen 2016 — Moulis Médoc','','78 000 F')+ci('Château La Lagune 2015 — Haut-Médoc','','110 000 F'))
+  +sec('Saint-Estèphe',ci('Château Picard 2019','','35 000 F')+ci('Château Calon Ségur Grand Cru Classé 2017','','310 000 F'))
+  +sec('Saint-Émilion',ci('Cheval Blanc 2007','','650 000 F')+ci('Château Martinet 2017 — Saint-Émilion Grand Cru','','35 000 F')+ci('Le Petit Cheval 1994','','350 000 F')+ci('Château La Grâce Dieu 2018','','42 000 F')+ci('Château La Gaffelière 2020','','190 000 F')+ci('Château Angelus Grand Cru 2014','','555 000 F'))
+  +sec('Pomerol',ci('Château La Renaissance 2017','','45 000 F')+ci('Fugue de Nénin 2011','','55 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Vins Rouges 75cl — Pauillac, Pessac, Margaux, Saint Julien</div></div>'
+  +sec('Pauillac',ci('Lafite Rothschild 2007','','1 250 000 F')+ci('Château Pedesclaux Pauillac 2016','','185 000 F')+ci('Le Petit Mouton Rothschild 2015','','450 000 F')+ci('Verso Haut-Batailley 2017','','55 000 F')+ci('Echo de Lynch Bages 2016','','95 000 F')+ci('Mouton Rothschild 2006','','1 200 000 F'))
+  +sec('Pessac Léognan',ci('Haut-Brion 1994','','800 000 F')+ci('La Croix Carbonnieux 2018','','35 000 F')+ci('Château de Fieuzal 2016','','90 000 F')+ci('Les Hauts de Smith 2017','','50 000 F')+ci('La Mission Haut-Brion 1997','','450 000 F'))
+  +sec('Margaux',ci('Château Margaux 1999','','930 000 F')+ci('Château Kid d\'Arsac 2018','','38 000 F')+ci('Sirene de Giscours 2016','','70 000 F')+ci('Château Confidence de Margaux 2015','','50 000 F')+ci('Château Clarke Baron de Rothschild 2015','','60 000 F'))
+  +sec('Saint Julien',ci('Château Talbot 2009','','200 000 F')+ci('Pavillon du Glana 2018','','38 000 F')+ci('Connétable de Talbot 2019','','75 000 F')),
+  '<div class="carte-header"><div class="carte-sub">Vins Rouges 75cl — Loire, Rhône, Sud &amp; Monde</div></div>'
+  +sec('Vallée de la Loire',ci('Ornate 2021','Domaine de Bellevue Jerôme Bretaudeau','125 000 F')+ci('Saumur Champigny «La Paterne» 2021','Antoine Sanzay','30 000 F')+ci('Sancerre 2022','Pascal Jolivet','38 000 F')+ci('Saumur Champigny «Les Poyeux» 2019','Antoine Sanzay','50 000 F'))
+  +sec('Vallée du Rhône',ci('Crozes Hermitage «Clos des Grives» 2021','','80 000 F')+ci('Côtes du Rhône Villages 2018','Gabriel Meffre','30 000 F')+ci('Côte Rotie 2018','Domaine Gérin','78 000 F')+ci('Crozes Hermitage Laurus 2019','Gabriel Meffre','35 000 F')+ci('St Joseph Laurus 2021','Gabriel Meffre','38 000 F')+ci('Châteauneuf du Pape «La Nerthe» 2018','','70 000 F')+ci('Gigondas Brotte «La Marasque» 2020','','40 000 F')+ci('Saint-Joseph «Silice» 2021','Domaine Pierre et Jérôme Coursodon','60 000 F'))
+  +sec('Sud de la France &amp; Languedoc',ci('Château Malherbe Cuvée Ferrarie 2021','AOC Côtes de Provence','75 000 F')+ci('Château Malherbe 2020','AOC Côtes de Provence','65 000 F')+ci('Domaine de la Grange des Pères 2021','','320 000 F')+ci('Terrasse du Larzac 2021','Domaine Montcalmes','45 000 F')+ci('Intemporal 2020','Domaine de la Dourbie','58 000 F'))
+  +sec('Vins du Monde',ci('Rupert &amp; Rothschild Classique 2018','Afrique du Sud','35 000 F')+ci('Cabernet Franc Flechas de los Andes 2020','Argentine','38 000 F')+ci('Escudo Rojo 2020','Chili','38 000 F'))
+  +'<p class="pg-note">L\'abus d\'alcool est dangereux pour la santé. À consommer avec modération.<br>Prix nets en XOF. Taxes et service inclus.</p>'
+]
+};
+
+const state={food:0,bar:0,vins:0};
+
+function renderPage(deck){
+  const pages=PAGES[deck],idx=state[deck],total=pages.length;
+  document.getElementById(deck+'-content').innerHTML=pages[idx];
+  document.getElementById(deck+'-info').textContent='Page '+(idx+1)+' / '+total;
+  document.getElementById(deck+'-prev').disabled=idx===0;
+  document.getElementById(deck+'-next').disabled=idx===total-1;
+  const dotsEl=document.getElementById(deck+'-dots');
+  dotsEl.innerHTML='';
+  pages.forEach((_,i)=>{
+    const d=document.createElement('button');
+    d.className='dot'+(i===idx?' active':'');
+    d.setAttribute('aria-label','Page '+(i+1));
+    d.onclick=()=>{state[deck]=i;renderPage(deck);};
+    dotsEl.appendChild(d);
+  });
+}
+
+function changePage(deck,dir){
+  const pages=PAGES[deck];
+  state[deck]=Math.max(0,Math.min(pages.length-1,state[deck]+dir));
+  renderPage(deck);
+}
+
+function showTab(name){
+  const map={food:0,bar:1,vins:2,rsvp:3,infos:4};
+  document.querySelectorAll('.tc').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.querySelectorAll('.tab')[map[name]].classList.add('active');
+}
+
+const MENU={
+  entree:[{n:"— Aucune entrée —",p:0},{n:"Guacamole Tex West",p:8000},{n:"Burrata West",p:14000},{n:"Salade Exotique & Gambas Pannées",p:16000},{n:"Salade Mykonos",p:12000},{n:"Brochettes de Bœuf — Anticuchos",p:14000},{n:"Brochettes de Wagyu — Anticuchos",p:26000},{n:"Spicy Satay Chicken",p:12000},{n:"Ceviche Nikkei",p:12000},{n:"Ceviche de Thon Rouge Chifero",p:16000},{n:"Roulade de Saumon Fumé",p:14000},{n:"Rossini de Saumon",p:18000},{n:"Tiradito de Saumon",p:22000},{n:"Brioche & Tartare de Saumon",p:10000},{n:"Brioche de la Reine Élisabeth",p:12000},{n:"Lobster Roll",p:22000},{n:"Croque-monsieur Brioché à la Truffe",p:16000},{n:"Gambas Piri-piri",p:15000},{n:"Saint-Jacques Flambées Nikkei",p:20000},{n:"Ravioli de Langouste Bisque Nippon",p:18000},{n:"Gyoza de Bœuf Façon Thaï",p:12000},{n:"Sushi Pizza (6p)",p:12000},{n:"Dragon Eye (8p)",p:15000},{n:"Chicken West Foie Gras (8p)",p:16000},{n:"Philadelphia Shake-Yake (8p)",p:14000},{n:"California Salmon Fresh (8p)",p:14000},{n:"Saumon Spicy West (8p)",p:14000},{n:"Tuna Vulcano Sushi (8p)",p:12000},{n:"Assortiment Sushis 26p",p:27500}],
+  plat:[{n:"— Aucun plat —",p:0},{n:"Le Tigre qui Rit",p:26000},{n:"Le Filet de Bœuf du Chef",p:30000},{n:"Filet de Wagyu Rossini à la Truffe (200g)",p:45000},{n:"L'Entrecôte Café West",p:35000},{n:"Biffe Argentine (400g)",p:30000},{n:"Carré d'Agneau Grillé",p:30000},{n:"Poulpe Batayaki",p:20000},{n:"Langouste Grillée",p:30500},{n:"Gratin de King Crabe",p:28000},{n:"Mérou Inca",p:22000},{n:"Black Cod Sauce Miso",p:25000},{n:"Saumon Grillé à l'Ananas",p:22000},{n:"Pollo a la Brasa",p:18000},{n:"Confit de Canard Péruvien Laqué",p:26500},{n:"Wok Thaï & Fruits de Mer",p:20000},{n:"Wok de Bœuf de Szechuan",p:20000},{n:"Linguine à la Truffe",p:25000},{n:"Quinotto",p:18000}],
+  dessert:[{n:"— Aucun dessert —",p:0},{n:"Pavlova à la Mangue",p:8000},{n:"Fondant au Chocolat Jojo",p:9000},{n:"Carpaccio de Fruits West",p:6500},{n:"Cheesecake Pistache",p:10000},{n:"Cookies Fondants Soupir Amérique Latine",p:8000},{n:"Tarte Tatin",p:8000}],
+  boisson:[{n:"— Aucune boisson —",p:0},{n:"Pear-fection",p:15000},{n:"Rosé Millésimé",p:16000},{n:"Matsuri Club",p:14000},{n:"Velours d'Ambre",p:15000},{n:"Tequila Spark",p:15000},{n:"Sicilian Sour",p:10000},{n:"Old Cuban",p:12000},{n:"Pisco Verveine",p:12000},{n:"Mai Tai",p:12000},{n:"Martinez",p:12000},{n:"Éclat de l'Ouest (mocktail)",p:8000},{n:"L'Orangeade (mocktail)",p:9000},{n:"Elixir du West (mocktail)",p:8000},{n:"Champagne Billecart-Salmon Brut",p:15000},{n:"Champagne Goussard Delagneau",p:12000},{n:"Champagne Laurent Perrier Demi Sec",p:12000},{n:"Sancerre Les Belles Vignes 2023",p:9000},{n:"Chablis 2021 Billaud-Simon",p:8500},{n:"Whispering Angel Rosé 2023",p:7000},{n:"Saint Emilion Grand Cru 2017",p:7000},{n:"Mercurey Cave de Buxy 2020",p:12000},{n:"Bière (33cl)",p:5000},{n:"Jus de Fruits Frais",p:3000},{n:"Eau Minérale",p:5000},{n:"Espresso / Café",p:2500},{n:"Chocolat 100% Cacao",p:3000}]
+};
+
+function makeSelect(cat,pid){
+  let s='<select class="cmd-select" onchange="calcTotal()" id="s-'+cat+'-'+pid+'">';
+  MENU[cat].forEach(item=>{s+='<option value="'+item.p+'">'+item.n+(item.p?' — '+item.p.toLocaleString()+' F':'')+'</option>';});
+  return s+'</select>';
+}
+function buildCmd(){
+  const n=Math.max(1,parseInt(document.getElementById('rg-num').value)||1);
+  let html='';
+  for(let i=0;i<n;i++){
+    html+='<div class="cmd-person"><div class="cp-head">Convive '+(i+1)+'</div>'
+      +'<div class="cmd-cat"><div class="cmd-cat-lbl">Entrée</div>'+makeSelect('entree',i)+'</div>'
+      +'<div class="cmd-cat"><div class="cmd-cat-lbl">Plat principal</div>'+makeSelect('plat',i)+'</div>'
+      +'<div class="cmd-cat"><div class="cmd-cat-lbl">Dessert</div>'+makeSelect('dessert',i)+'</div>'
+      +'<div class="cmd-cat"><div class="cmd-cat-lbl">Boisson</div>'+makeSelect('boisson',i)+'</div>'
+      +'</div>';
+  }
+  document.getElementById('cmd-persons').innerHTML=html;
+  calcTotal();
+}
+function calcTotal(){
+  let t=0;
+  document.querySelectorAll('.cmd-select').forEach(s=>{t+=parseInt(s.value)||0;});
+  document.getElementById('total-display').textContent=t.toLocaleString()+' F';
+}
+function toggleCmd(show){
+  document.getElementById('guests-field').style.display=show?'block':'none';
+  document.getElementById('cmd-section').style.display=show?'block':'none';
+}
+function buildOrderSummary(){
+  const n=Math.max(1,parseInt(document.getElementById('rg-num').value)||1);
+  let lines=[];
+  let total=0;
+  for(let i=0;i<n;i++){
+    let parts=[];
+    ['entree','plat','dessert','boisson'].forEach(cat=>{
+      const sel=document.getElementById('s-'+cat+'-'+i);
+      if(sel&&parseInt(sel.value)>0){
+        const price=parseInt(sel.value);
+        total+=price;
+        parts.push(sel.options[sel.selectedIndex].text);
+      }
+    });
+    if(parts.length) lines.push('Convive '+(i+1)+': '+parts.join(' | '));
+  }
+  return {text:lines.join('\n'), total:total};
+}
+
+async function submitRSVP(){
+  const nm=document.getElementById('rn').value.trim();
+  const em=document.getElementById('re').value.trim();
+  if(!nm||!em){alert('Merci de remplir votre nom et adresse e-mail.');return;}
+  const pr=document.querySelector('input[name="pr"]:checked').value;
+  const diet=document.getElementById('rd').value.trim();
+  const btn=document.querySelector('.rbtn');
+
+  // Build order summary
+  const order=pr==='oui'?buildOrderSummary():{text:'',total:0};
+
+  // UI: loading state
+  btn.textContent='Envoi en cours…';
+  btn.disabled=true;
+
+  // Compose message body
+  const body={
+    name: nm,
+    email: em,
+    presence: pr==='oui'?'Présent(e) avec grand plaisir':'Dans l\'impossibilité',
+    allergies: diet||'Aucune',
+    commande: order.text||'Aucune pré-commande',
+    montant_total: pr==='oui'?order.total.toLocaleString()+' XOF':'—',
+    _subject: 'RSVP Anniversaire Jan Mark — '+nm,
+    _replyto: em,
+  };
+
+  try {
+    const res=await fetch('https://formspree.io/f/mkoewgwk',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(body)
+    });
+
+    if(res.ok){
+      document.getElementById('rsvp-form').style.display='none';
+      document.getElementById('ok-msg').textContent=pr==='oui'?'Merci, '+nm+' ! Votre confirmation a bien été reçue.':'Merci, '+nm+'. Nous sommes désolés de votre absence.';
+      if(pr==='oui'&&order.total>0){
+        document.getElementById('ok-total').textContent='Montant estimé de votre commande : '+order.total.toLocaleString()+' XOF';
+      }
+      document.getElementById('rsvp-ok').style.display='block';
+    } else {
+      alert('Une erreur est survenue. Veuillez réessayer.');
+      btn.textContent='Valider ma Réponse';
+      btn.disabled=false;
+    }
+  } catch(e){
+    alert('Erreur réseau. Vérifiez votre connexion et réessayez.');
+    btn.textContent='Valider ma réponse';
+    btn.disabled=false;
+  }
+}
+
+renderPage('food');
+renderPage('bar');
+renderPage('vins');
+buildCmd();
+</script>
+</body>
+</html>
